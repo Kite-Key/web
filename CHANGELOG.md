@@ -2,6 +2,10 @@
 
 All notable changes to `@kite-key/ui` are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.1.1
+
+- First release published from GitHub Actions through npm trusted publishing, with signed provenance. No code changes.
+
 ## 0.1.0
 
 First release.
