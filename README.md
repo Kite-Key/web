@@ -104,7 +104,7 @@ Releases are published to npm from GitHub Actions with provenance, using npm tru
 2. `npm version <patch|minor|major>`. This commits the version and creates a `vX.Y.Z` tag.
 3. `git push --follow-tags`.
 
-The `Release` workflow checks that the tag matches `package.json` and is on `main`, runs `npm run verify`, then publishes.
+The `Release` workflow checks that the tag matches `package.json` and is on `main`, runs `npm run verify`, then publishes. The npm trusted publisher is set to `Kite-Key/web`, workflow `release.yml`, environment `npm`. Renaming any of those breaks publishing until the setting on npmjs.com (package settings, trusted publisher) is updated to match. Members of the `kite-key` npm org need two-factor authentication to publish by hand.
 
 To pick up a release, consuming apps run `npm update @kite-key/ui` (Dependabot does this weekly).
 
