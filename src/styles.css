@@ -1,0 +1,191 @@
+/*
+ * @kite-key/ui styles. Import after Tailwind in the app's main stylesheet:
+ *
+ *	@import "tailwindcss";
+ *	@import "@kite-key/ui/styles.css";
+ *
+ * Brand an app by overriding the --color-kk-* tokens (for example under :root or html[data-brand="heirloom"]).
+ * Never use all caps (scripts/guard.mjs enforces it).
+ */
+
+/* Let Tailwind see the class names used by the package's components. */
+@source "./";
+
+@theme {
+	--color-kk-canvas: #f4f7fb;
+	--color-kk-surface: #ffffff;
+	--color-kk-border: #d4dcd9;
+	--color-kk-hover: #e9f5f2;
+	--color-kk-faint: #87938b;
+	--color-kk-muted: #6d7972;
+	--color-kk-ink-strong: #323c34;
+	--color-kk-ink: #272727;
+	--color-kk-accent: #006fb4;
+	--color-kk-accent-bright: #008ee6;
+	--color-kk-accent-soft: #e6f3fe;
+	--color-kk-accent-strong: #004f82;
+	--color-kk-tooltip: #272727;
+	--color-kk-bad: #d94e6f;
+	--color-kk-warning: #f4c100;
+	--color-kk-good: #69c300;
+	--color-kk-info: #0091ea;
+	--color-kk-neutral: #9ca3af;
+	--font-kk: system-ui, Helvetica, sans-serif;
+}
+
+html,
+body {
+	background-color: var(--color-kk-canvas);
+	color: var(--color-kk-ink);
+	font-family: var(--font-kk);
+}
+
+/* The one label style. Restyle labels here, never on individual pages. */
+@utility ui-label {
+	font-size: 0.75rem;
+	line-height: 1rem;
+	font-weight: 500;
+	color: var(--color-kk-muted);
+}
+
+@utility ui-table-head {
+	font-size: 0.75rem;
+	line-height: 1rem;
+	font-weight: 500;
+	color: var(--color-kk-muted);
+	text-align: left;
+}
+
+.ui-infotip-panel {
+	animation: kk-fade-in 120ms ease-out;
+}
+
+@keyframes kk-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.apexcharts-tooltip {
+	border-radius: 6px !important;
+	box-shadow: 0 8px 20px -4px rgb(15 23 42 / 0.14) !important;
+	border: 1px solid #cbd5e1 !important;
+}
+
+/* Vintage mode: matches taylorchasewhite.com. Every component must keep working here. */
+html[data-mode="vintage"] {
+	--color-kk-canvas: #fbfaf6;
+	--color-kk-surface: #fbfaf6;
+	--color-kk-border: #c8c1ad;
+	--color-kk-hover: #ece9d8;
+	--color-kk-faint: #4a4a4a;
+	--color-kk-muted: #3a3a3a;
+	--color-kk-ink-strong: #1a1a1a;
+	--color-kk-ink: #1a1a1a;
+	--color-kk-accent: #0000ee;
+	--color-kk-accent-bright: #0000ee;
+	--color-kk-accent-soft: #fbfaf6;
+	--color-kk-accent-strong: #551a8b;
+	--font-kk: "Times New Roman", Georgia, serif;
+}
+
+html[data-mode="vintage"],
+html[data-mode="vintage"] body {
+	background: var(--color-kk-canvas) !important;
+	color: var(--color-kk-ink) !important;
+	font-family: var(--font-kk) !important;
+}
+
+html[data-mode="vintage"] *:not(svg):not(path) {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	transition: none !important;
+	animation: none !important;
+	transform: none !important;
+	backdrop-filter: none !important;
+}
+
+html[data-mode="vintage"] a {
+	color: #0000ee;
+	text-decoration: underline;
+}
+
+html[data-mode="vintage"] a:visited {
+	color: #551a8b;
+}
+
+html[data-mode="vintage"] button:not([data-link-btn]):not([data-tab-btn]),
+html[data-mode="vintage"] select,
+html[data-mode="vintage"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-mode="vintage"] textarea {
+	background: #ece9d8 !important;
+	color: #1a1a1a !important;
+	border: 2px solid !important;
+	border-color: #ffffff #404040 #404040 #ffffff !important;
+	font-family: var(--font-kk) !important;
+}
+
+html[data-mode="vintage"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-mode="vintage"] textarea {
+	background: #ffffff !important;
+	border-color: #404040 #ffffff #ffffff #404040 !important;
+}
+
+html[data-mode="vintage"] [data-link-btn] {
+	background: none !important;
+	border: 0 !important;
+	color: #0000ee !important;
+	text-decoration: underline !important;
+}
+
+html[data-mode="vintage"] [data-tab-btn] {
+	background: none !important;
+	border: 0 !important;
+	color: #0000ee !important;
+}
+
+html[data-mode="vintage"] [data-tab-btn][aria-selected="true"] {
+	color: #1a1a1a !important;
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+html[data-mode="vintage"] [data-badge] {
+	background: none !important;
+	color: #1a1a1a !important;
+	border: 1px solid #1a1a1a !important;
+}
+
+html[data-mode="vintage"] .ui-infotip-panel {
+	background: #ffffe1 !important;
+	color: #1a1a1a !important;
+	border: 1px solid #1a1a1a !important;
+}
+
+/* App shell in vintage mode: no side rail, a plain link bar instead. */
+html[data-mode="vintage"] [data-kk-sidenav],
+html[data-mode="vintage"] [data-kk-menu-trigger] {
+	display: none !important;
+}
+
+html[data-mode="vintage"] [data-kk-main],
+html[data-mode="vintage"] [data-kk-footer] {
+	margin-left: 0 !important;
+}
+
+html[data-mode="vintage"] [data-kk-header] {
+	position: static !important;
+	background: var(--color-kk-canvas) !important;
+	border-bottom: 2px solid var(--color-kk-border) !important;
+}
+
+html[data-mode="vintage"] [data-kk-main] {
+	margin-top: 0 !important;
+}
+
+html[data-mode="vintage"] [data-kk-vintage-nav] {
+	display: block !important;
+}

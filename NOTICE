@@ -1,0 +1,7 @@
+The UI primitives (Label, InfoTip, Stat, StatusIcon, sectionCard, toneStyle),
+the graph color palette and the vintage theme rules are adapted from the
+finances application, copyright (c) Taylor White. The theme storage key and the
+iframe theme handshake follow taylorchasewhite.com.
+
+The original source locations and adaptations are documented in
+docs/architecture.md. Package changes copyright (c) 2026 Kite & Key.

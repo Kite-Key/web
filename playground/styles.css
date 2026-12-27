@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "../src/styles.css";
+
+/* White-label example: Heirloom overrides the accent tokens and nothing else. */
+html[data-brand="heirloom"]:not([data-mode="vintage"]) {
+	--color-kk-accent: #7a4b2a;
+	--color-kk-accent-bright: #9c6236;
+	--color-kk-accent-soft: #f6ede4;
+	--color-kk-accent-strong: #5a3519;
+}
